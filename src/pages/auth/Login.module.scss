@@ -1,0 +1,221 @@
+@use '../../styles/variables' as *;
+
+.loginContainer {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #3b1730 0%, #20101c 100%);
+  padding: 1.5rem;
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 440px;
+  background: $bg-surface;
+  border-radius: $radius-lg;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  padding: 2.5rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.brandHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.logoBadge {
+  width: 58px;
+  height: 58px;
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, $primary-magenta, $accent-vivid);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 6px 16px rgba(124, 40, 85, 0.4);
+}
+
+.brandSub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: $text-secondary;
+  text-transform: uppercase;
+}
+
+.brandTitle {
+  font-family: $font-serif;
+  font-size: 2.2rem;
+  font-style: italic;
+  font-weight: 700;
+  color: $primary-magenta;
+  line-height: 1.1;
+  margin: 0.15rem 0 0.25rem;
+}
+
+.brandTag {
+  font-size: 0.8125rem;
+  color: $text-secondary;
+  font-weight: 600;
+}
+
+.errorAlert {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: $danger-bg;
+  color: $danger;
+  border-radius: $radius-md;
+  font-size: 0.8125rem;
+  margin-bottom: 1.25rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: $wine-dark;
+  }
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.forgotBtn {
+  background: none;
+  border: none;
+  color: $primary-magenta;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    width: 100%;
+    padding: 0.65rem 0.85rem 0.65rem 2.4rem;
+    border-radius: $radius-md;
+    border: 1px solid $border-subtle;
+    background-color: #fdfbf9;
+    color: $text-main;
+    font-size: 0.875rem;
+    outline: none;
+    transition: all $transition-fast;
+
+    &:focus {
+      border-color: $primary-magenta;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(124, 40, 85, 0.12);
+    }
+  }
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.85rem;
+  color: $text-muted;
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.footerNote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: $text-muted;
+  text-align: center;
+  margin-top: 2rem;
+  border-top: 1px solid $border-light;
+  padding-top: 1.25rem;
+}
+
+.sparkle {
+  color: $accent-gold;
+}
+
+// Modal recovery styles
+.recoveryDesc {
+  font-size: 0.875rem;
+  color: $text-secondary;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.recoveryInput {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border-radius: $radius-md;
+  border: 1px solid $border-subtle;
+  font-size: 0.875rem;
+  outline: none;
+
+  &:focus {
+    border-color: $primary-magenta;
+  }
+}
+
+.modalButtons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.recoverySuccess {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 0;
+
+  h4 {
+    font-size: 1.15rem;
+    color: $wine-dark;
+    margin: 0.75rem 0 0.35rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+    color: $text-secondary;
+    line-height: 1.5;
+  }
+}
+
+.successIcon {
+  color: $success;
+}

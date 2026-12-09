@@ -1,0 +1,59 @@
+@use '../../styles/variables' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: $font-sans;
+  font-weight: 600;
+  border-radius: $radius-pill;
+  user-select: none;
+  white-space: nowrap;
+
+  &--sm {
+    padding: 0.15rem 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  &--md {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.785rem;
+  }
+
+  &--primary {
+    background: $primary-subtle;
+    color: $primary-magenta;
+    border: 1px solid $primary-border;
+  }
+
+  &--success {
+    background: $success-bg;
+    color: $success;
+  }
+
+  &--warning {
+    background: $warning-bg;
+    color: $warning;
+  }
+
+  &--danger {
+    background: $danger-bg;
+    color: $danger;
+  }
+
+  &--neutral {
+    background: $bg-warm-tint;
+    color: $text-secondary;
+    border: 1px solid $border-subtle;
+  }
+
+  &--wine {
+    background: rgba(42, 22, 37, 0.08);
+    color: $wine-dark;
+  }
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+}

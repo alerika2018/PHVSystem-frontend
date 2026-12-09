@@ -1,0 +1,268 @@
+@use '../../styles/variables' as *;
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.welcomeBanner {
+  background: linear-gradient(135deg, #37182e 0%, #5a193d 50%, #7c2855 100%);
+  color: #ffffff;
+  border-radius: $radius-lg;
+  padding: 2rem 2.25rem;
+  box-shadow: $shadow-lg;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.welcomeText {
+  max-width: 650px;
+
+  h1 {
+    font-family: $font-serif;
+    font-size: 1.85rem;
+    font-weight: 600;
+    margin: 0.35rem 0 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    font-size: 0.9125rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.5;
+
+    strong {
+      color: #ffffff;
+    }
+  }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 0.25rem 0.65rem;
+  border-radius: $radius-pill;
+}
+
+.quickActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+// KPI Grid
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.kpiCard {
+  background: $bg-surface;
+  border-radius: $radius-md;
+  border: 1px solid $border-subtle;
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  box-shadow: $shadow-md;
+  transition: transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+
+  &--magenta .kpiIconWrapper {
+    background: $primary-subtle;
+    color: $primary-magenta;
+  }
+
+  &--wine .kpiIconWrapper {
+    background: rgba(42, 22, 37, 0.08);
+    color: $wine-dark;
+  }
+
+  &--gold .kpiIconWrapper {
+    background: #fdf5ec;
+    color: #b87333;
+  }
+
+  &--rose .kpiIconWrapper {
+    background: $danger-bg;
+    color: $danger;
+  }
+}
+
+.kpiIconWrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kpiContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.kpiTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.kpiValue {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: $wine-dark;
+  line-height: 1.15;
+  margin: 0.15rem 0;
+}
+
+.kpiSub {
+  font-size: 0.75rem;
+  color: $text-muted;
+}
+
+// 2 Columns
+.gridTwoCols {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tableResponsive {
+  overflow-x: auto;
+}
+
+.simpleTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+
+  th {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $wine-dark;
+    background-color: #fbf8f6;
+    border-bottom: 1px solid $border-subtle;
+    text-align: left;
+  }
+
+  td {
+    padding: 0.95rem 1.25rem;
+    border-bottom: 1px solid $border-light;
+    color: $text-main;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.attendeePill {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: $radius-sm;
+  background-color: $bg-warm-tint;
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: $wine-dark;
+}
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.partyList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.partyItem {
+  padding: 0.85rem;
+  background-color: $bg-warm-tint;
+  border-radius: $radius-md;
+  border: 1px solid $border-subtle;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.partyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9125rem;
+  color: $wine-dark;
+}
+
+.partyMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.785rem;
+  color: $text-secondary;
+}
+
+.offsiteNotice {
+  margin-top: 0.25rem;
+}
+
+.shortcutsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.shortcutBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.15rem 0.5rem;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-md;
+  background-color: #fdfbf9;
+  color: $wine-dark;
+  font-size: 0.775rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $primary-subtle;
+    border-color: $primary-border;
+    color: $primary-magenta;
+    transform: translateY(-2px);
+  }
+}
+
+.shortcutIcon {
+  color: $primary-magenta;
+}

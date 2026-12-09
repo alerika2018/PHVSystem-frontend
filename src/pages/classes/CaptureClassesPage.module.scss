@@ -1,0 +1,218 @@
+@use '../../styles/variables' as *;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: $wine-dark;
+  margin: 0;
+}
+
+.subtitle {
+  color: $text-secondary;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: $radius-md;
+  font-size: 0.875rem;
+  font-weight: 600;
+
+  &--success {
+    background-color: $success-bg;
+    color: $success;
+    border: 1px solid rgba(46, 125, 50, 0.25);
+  }
+
+  &--error {
+    background-color: $danger-bg;
+    color: $danger;
+    border: 1px solid rgba(211, 47, 47, 0.25);
+  }
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: $wine-dark;
+  }
+
+  input, select, textarea {
+    padding: 0.6rem 0.85rem;
+    border-radius: $radius-md;
+    border: 1px solid $border-subtle;
+    background-color: $bg-surface;
+    color: $text-main;
+    font-size: 0.875rem;
+    outline: none;
+    transition: all $transition-fast;
+
+    &:focus {
+      border-color: $primary-magenta;
+      box-shadow: 0 0 0 3px rgba(124, 40, 85, 0.12);
+    }
+  }
+}
+
+.togglesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background-color: $bg-warm-tint;
+  border-radius: $radius-md;
+  border: 1px solid $border-subtle;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+
+  input[type="checkbox"] {
+    margin-top: 0.25rem;
+    accent-color: $primary-magenta;
+    width: 16px;
+    height: 16px;
+  }
+
+  div {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      font-size: 0.84rem;
+      color: $wine-dark;
+    }
+
+    span {
+      font-size: 0.75rem;
+      color: $text-secondary;
+    }
+  }
+}
+
+.formActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 2px solid $border-subtle;
+  padding-bottom: 0;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $text-secondary;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: $wine-dark;
+  }
+
+  &--active {
+    color: $primary-magenta;
+    border-bottom-color: $primary-magenta;
+    font-weight: 700;
+  }
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.85rem 1.15rem;
+  background-color: $bg-surface;
+  border: 1px solid $border-subtle;
+  border-radius: $radius-md;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: $wine-dark;
+  }
+
+  select {
+    padding: 0.5rem 0.85rem;
+    border-radius: $radius-md;
+    border: 1px solid $border-subtle;
+    background-color: $bg-surface;
+    color: $text-main;
+    font-size: 0.875rem;
+    min-width: 240px;
+    outline: none;
+
+    &:focus {
+      border-color: $primary-magenta;
+      box-shadow: 0 0 0 3px rgba(124, 40, 85, 0.12);
+    }
+  }
+}

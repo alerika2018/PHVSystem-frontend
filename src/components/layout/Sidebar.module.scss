@@ -1,0 +1,233 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  height: 100vh;
+  background-color: $wine-sidebar;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  transition: width $transition-normal;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  &--collapsed {
+    width: 72px;
+    min-width: 72px;
+  }
+}
+
+.brand {
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.brandLogo {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  background: linear-gradient(135deg, $primary-magenta, $accent-vivid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(124, 40, 85, 0.4);
+}
+
+.brandIcon {
+  color: #ffffff;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.brandSub {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+}
+
+.brandTitle {
+  font-family: $font-serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.brandTag {
+  font-size: 0.675rem;
+  color: $primary-border;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+  }
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: $radius-md;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $wine-sidebar-hover;
+    color: #ffffff;
+  }
+
+  &--active {
+    background: linear-gradient(90deg, rgba(124, 40, 85, 0.85), rgba(124, 40, 85, 0.4));
+    color: #ffffff;
+    font-weight: 600;
+    border-left: 3px solid $accent-vivid;
+  }
+}
+
+.navIcon {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.7);
+
+  .navItem--active & {
+    color: #ffffff;
+  }
+}
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.groupHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.85rem;
+  background: none;
+  border: none;
+  border-radius: $radius-md;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    background-color: $wine-sidebar-hover;
+    color: #ffffff;
+  }
+}
+
+.groupHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.groupSubNav {
+  display: flex;
+  flex-direction: column;
+  padding-left: 2.35rem;
+  padding-top: 0.2rem;
+  padding-bottom: 0.4rem;
+  gap: 0.2rem;
+}
+
+.subItem {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.65);
+  border-radius: $radius-sm;
+  transition: all $transition-fast;
+
+  &:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+
+  &--active {
+    color: $primary-border;
+    font-weight: 600;
+    background-color: rgba(124, 40, 85, 0.35);
+  }
+}
+
+.footer {
+  padding: 1rem 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.userBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.userAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: $primary-magenta;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.userName {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #ffffff;
+  @include truncate;
+}
+
+.userRole {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.55);
+}

@@ -1,0 +1,53 @@
+@use './styles/reset';
+@use './styles/variables' as *;
+@use './styles/mixins' as *;
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// Global utility classes
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: $radius-pill;
+  letter-spacing: 0.02em;
+
+  &--success {
+    background: $success-bg;
+    color: $success;
+  }
+
+  &--warning {
+    background: $warning-bg;
+    color: $warning;
+  }
+
+  &--danger {
+    background: $danger-bg;
+    color: $danger;
+  }
+
+  &--primary {
+    background: $primary-subtle;
+    color: $primary-magenta;
+  }
+
+  &--neutral {
+    background: $bg-warm-tint;
+    color: $text-secondary;
+  }
+}

@@ -1,0 +1,56 @@
+@use '../../styles/variables' as *;
+
+.tabsWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 2px solid $border-subtle;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  font-family: $font-sans;
+  font-size: 0.9125rem;
+  font-weight: 600;
+  color: $text-secondary;
+  cursor: pointer;
+  transition: all $transition-fast;
+  white-space: nowrap;
+
+  &:hover {
+    color: $primary-magenta;
+  }
+
+  &--active {
+    color: $primary-magenta;
+    border-bottom-color: $primary-magenta;
+    font-weight: 700;
+  }
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge {
+  padding: 0.15rem 0.45rem;
+  font-size: 0.75rem;
+  border-radius: $radius-pill;
+  background-color: $bg-warm-tint;
+  color: $text-secondary;
+
+  &--active {
+    background-color: $primary-subtle;
+    color: $primary-magenta;
+  }
+}
